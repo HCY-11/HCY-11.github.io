@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Henry Ye — projects in software, machine learning, computer vision, and graphics.">
-  <meta name="theme-color" content="#101510">
+  <meta name="description" content="Henry Ye — Machine Learning Engineer learning about the intersection between computer vision and computer graphics.">
+  <meta name="theme-color" content="#ffffff">
   <title>Henry Ye — Personal Website</title>
   <link rel="stylesheet" href="styles.css">
 </head>
@@ -13,26 +13,23 @@
     <a class="wordmark" href="#home" aria-label="Henry Ye home">HY<span>.</span></a>
     <nav aria-label="Main navigation">
       <a href="#work">Selected work</a>
-      <a href="#about">About</a>
+      <a href="#career">Career</a>
+      <a class="nav-link" href="https://www.linkedin.com/in/hye11/" target="_blank" rel="noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
       <a class="nav-link" href="https://github.com/HCY-11" target="_blank" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a>
     </nav>
   </header>
 
   <main id="home">
-    <section class="hero" aria-labelledby="hero-title">
-      <p class="eyebrow"><span class="status-dot" aria-hidden="true"></span> Personal portfolio · 2026</p>
-      <h1 id="hero-title">Hi, I’m<br><span>Henry Ye.</span></h1>
-      <div class="hero-bottom">
-        <p class="intro">I build and explore things at the intersection of software, machine learning, computer vision, and graphics.</p>
-        <a class="text-link" href="#work">Explore selected work <span aria-hidden="true">↓</span></a>
-      </div>
-      <div class="hero-stamp" aria-hidden="true">BUILD<br>· LEARN<br>· REPEAT</div>
+    <section class="hero" aria-label="Introduction">
+      <p class="eyebrow">Henry Ye <span aria-hidden="true">/</span> Machine Learning Engineer</p>
+      <p class="intro">Learning about the intersection between computer vision and computer graphics</p>
+      <a class="text-link" href="#work">Selected work <span aria-hidden="true">↓</span></a>
     </section>
 
     <section class="work section-wrap" id="work" aria-labelledby="work-title">
       <div class="section-heading">
         <div>
-          <p class="eyebrow">A few things I’ve worked on</p>
+          <p class="eyebrow">Projects</p>
           <h2 id="work-title">Selected work<span class="accent">.</span></h2>
         </div>
         <span class="section-index">01 / PROJECTS</span>
@@ -55,7 +52,7 @@
           <div class="card-top"><span class="project-number">02</span><span class="project-kind">Machine learning · Computer vision</span></div>
           <h3>Early ML Learning</h3>
           <p>From-scratch algorithms and notebook experiments, including MNIST networks, neural style transfer, and optical flow.</p>
-          <div class="tags"><span>Python</span><span>Jupyter</span><span>Learning by building</span></div>
+          <div class="tags"><span>Python</span><span>Jupyter</span><span>Machine learning</span></div>
           <a class="card-link" href="early-ml-learning.html" aria-label="View the Early ML Learning project page">Project page <span aria-hidden="true">↗</span></a>
         </article>
 
@@ -69,25 +66,67 @@
       </div>
     </section>
 
-    <section class="about section-wrap" id="about" aria-labelledby="about-title">
+    <section class="career section-wrap" id="career" aria-labelledby="career-title">
       <div class="section-heading">
         <div>
-          <p class="eyebrow">A little about me</p>
-          <h2 id="about-title">Curiosity, made tangible<span class="accent">.</span></h2>
+          <p class="eyebrow">Experience</p>
+          <h2 id="career-title">Career<span class="accent">.</span></h2>
         </div>
-        <span class="section-index">02 / ABOUT</span>
+        <span class="section-index">02 / CAREER</span>
       </div>
-      <div class="about-copy">
-        <p>I like learning by building: taking ideas from machine learning and computer vision, then making them concrete in code. My projects range from low-level graphics to hands-on model implementations and research experiments.</p>
-        <a class="text-link" href="https://github.com/HCY-11" target="_blank" rel="noreferrer">More on GitHub <span aria-hidden="true">↗</span></a>
+      <div class="career-timeline">
+        <article class="career-entry">
+          <div class="career-heading">
+            <h3>Machine Learning Engineer</h3>
+            <p>Advanced Space <span aria-hidden="true">·</span> Sep 2024–Present</p>
+          </div>
+          <div class="career-detail">
+            <p>Working on debris orbital detection for the SINTRA Program, time-series anomaly detection in two-line element sets (TLEs), and reconstruction of satellite materials and geometry for NASA SBIR H9.03.</p>
+            <ul>
+              <li>Formulated a radar-processing pipeline that converts raw I/Q signals into range-Doppler maps for real-time 3D CNN inference; improved detector recall by 10%.</li>
+              <li>Applied multivariate singular spectrum analysis to TLE time series and developed Gaussian-splatting inverse rendering for time-varying directional lighting.</li>
+            </ul>
+            <a class="text-link" href="https://advancedspace.com/" target="_blank" rel="noreferrer">Advanced Space <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+        <article class="career-entry">
+          <div class="career-heading">
+            <h3>Student Technical Assistant · Summer Research Intern</h3>
+            <p>MIT Lincoln Laboratory <span aria-hidden="true">·</span> May–Aug 2023; Feb–May 2024</p>
+          </div>
+          <div class="career-detail">
+            <p>Investigated typographic attacks on CLIP, implemented white-box and black-box adversarial attacks, and streamlined an HDF5 processing pipeline from roughly 100,000 files to fewer than 30.</p>
+          </div>
+        </article>
+        <article class="career-entry">
+          <div class="career-heading">
+            <h3>B.S. Computer Science &amp; Mathematics</h3>
+            <p>Rensselaer Polytechnic Institute <span aria-hidden="true">·</span> Aug 2021–May 2024</p>
+          </div>
+          <div class="career-detail">
+            <p>Summa cum laude · GPA 3.92. Relevant study included artificial intelligence, machine learning, reinforcement learning, optimization, algorithms, and numerical computing.</p>
+          </div>
+        </article>
+        <article class="career-entry">
+          <div class="career-heading">
+            <h3>Selected projects</h3>
+            <p>Computer graphics · Computer vision</p>
+          </div>
+          <div class="career-detail">
+            <p>Developed the Gemini C++/Vulkan rendering engine (May–Aug 2021) and the COLMAP-based tree-trimap generation project (Sep 2023–Jun 2024).</p>
+          </div>
+        </article>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
     <a class="wordmark" href="#home" aria-label="Back to top">HY<span>.</span></a>
-    <p>Designed and built by Henry Ye.</p>
-    <a class="footer-link" href="https://github.com/HCY-11" target="_blank" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+    <p>Henry Ye</p>
+    <div class="footer-links">
+      <a class="footer-link" href="https://www.linkedin.com/in/hye11/" target="_blank" rel="noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
+      <a class="footer-link" href="https://github.com/HCY-11" target="_blank" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+    </div>
   </footer>
 </body>
 </html>

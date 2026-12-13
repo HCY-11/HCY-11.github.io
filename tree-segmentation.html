@@ -7,6 +7,7 @@
   <meta name="theme-color" content="#101510">
   <title>Tree Segmentation — Henry Ye</title>
   <link rel="stylesheet" href="styles.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
 </head>
 <body>
   <header class="site-header">
@@ -30,34 +31,70 @@
       </div>
     </section>
 
+    <section class="section-wrap" aria-labelledby="method-title">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">The method, in brief</p>
+          <h2 id="method-title">From 3D labels to image trimaps<span class="accent">.</span></h2>
+        </div>
+        <span class="section-index">01 / METHOD</span>
+      </div>
+      <p class="method-copy">For each scene, COLMAP reconstructs a 3D point cloud and camera poses from multiple views. A person labels reconstructed points as foreground or background once; projecting those labels into each camera view gives a coarse trimap. Pixels without a projected label remain unknown, and a matting model uses the image together with the trimap to recover fine detail.</p>
+      <div class="math-block">
+        \[
+        \tilde{\mathbf{p}}_{ij}
+        = \mathbf{K}_i [\mathbf{R}_i \mid \mathbf{t}_i]
+        \begin{bmatrix}\mathbf{v}_j \\ 1\end{bmatrix},
+        \qquad
+        \mathbf{p}_{ij}
+        = \left(\frac{\tilde{x}_{ij}}{\tilde{z}_{ij}},
+        \frac{\tilde{y}_{ij}}{\tilde{z}_{ij}}\right)
+        \]
+        <p class="equation-caption">Project 3D point \(\mathbf{v}_j\) into view \(i\) using its camera intrinsics and pose.</p>
+      </div>
+      <div class="math-block">
+        \[
+        T_i(\mathbf{p}) =
+        \begin{cases}
+        1 & \mathbf{p} \in \Pi_i(\mathcal{V}_F) \quad \text{(foreground)}\\
+        0 & \mathbf{p} \in \Pi_i(\mathcal{V}_B) \quad \text{(background)}\\
+        \tfrac{1}{2} & \text{otherwise (unknown)}
+        \end{cases}
+        \qquad
+        \alpha_i = f_{\theta}(I_i, T_i)
+        \]
+        <p class="equation-caption">Project labeled foreground/background points into a trimap; condition the matting model on that trimap and image.</p>
+      </div>
+    </section>
+
     <section class="section-wrap" aria-labelledby="main-figures-title">
       <div class="section-heading">
         <div>
           <p class="eyebrow">From the accompanying manuscript</p>
           <h2 id="main-figures-title">Main figures<span class="accent">.</span></h2>
         </div>
-        <span class="section-index">01 / RESULTS</span>
+        <span class="section-index">02 / RESULTS</span>
       </div>
       <div class="figure-grid">
         <figure class="figure-card">
           <a href="https://raw.githubusercontent.com/HCY-11/tree-identification/main/manuscript/figs/motivation.png" target="_blank" rel="noreferrer"><img src="https://raw.githubusercontent.com/HCY-11/tree-identification/main/manuscript/figs/motivation.png" alt="Examples of foundation-model segmentation on fine structures"></a>
-          <figcaption><span>Motivation</span>Foundation-model examples illustrating the difficulty of segmenting fine structures.</figcaption>
+          <figcaption><span>Motivation</span>Columns, left to right: original tree image; SAM matte; MAM with a text prompt; MAM with a pixel prompt.</figcaption>
         </figure>
         <figure class="figure-card">
           <a href="https://raw.githubusercontent.com/HCY-11/tree-identification/main/manuscript/figs/motivation_2.png" target="_blank" rel="noreferrer"><img src="https://raw.githubusercontent.com/HCY-11/tree-identification/main/manuscript/figs/motivation_2.png" alt="Trimap-guided mattes on a tree scene"></a>
-          <figcaption><span>Trimap-guided results</span>Fine-structure mattes guided by a coarse trimap.</figcaption>
+          <figcaption><span>Trimap-guided results</span>Columns, left to right: manual trimap; ViTMatte matte from the manual trimap; scene-reconstruction semi-automated trimap; ViTMatte matte from the semi-automated trimap.</figcaption>
         </figure>
         <figure class="figure-card">
           <a href="https://raw.githubusercontent.com/HCY-11/tree-identification/main/manuscript/figs/manual_trimaps.png" target="_blank" rel="noreferrer"><img src="https://raw.githubusercontent.com/HCY-11/tree-identification/main/manuscript/figs/manual_trimaps.png" alt="Tree segmentation results using manually created trimaps"></a>
-          <figcaption><span>Manual trimaps</span>Results using manually created trimaps.</figcaption>
+          <figcaption><span>Manual trimaps</span>For each tree, columns show the original image, its coarse manual trimap, and the ViTMatte output prompted by that trimap.</figcaption>
         </figure>
         <figure class="figure-card">
           <a href="https://raw.githubusercontent.com/HCY-11/tree-identification/main/manuscript/figs/results_all.png" target="_blank" rel="noreferrer"><img src="https://raw.githubusercontent.com/HCY-11/tree-identification/main/manuscript/figs/results_all.png" alt="Evaluation results across ten scenes"></a>
-          <figcaption><span>Evaluation</span>Results across all ten evaluation scenes.</figcaption>
+          <figcaption><span>Evaluation</span>For each scene, columns show: original image; our semi-automated trimap; our ViTMatte matte; SAM pixel-prompt matte; MAM text-prompt matte; MAM pixel-prompt matte; MVANet zero-shot matte.</figcaption>
         </figure>
         <figure class="figure-card">
           <a href="https://raw.githubusercontent.com/HCY-11/tree-identification/main/manuscript/figs/ablation.png" target="_blank" rel="noreferrer"><img src="https://raw.githubusercontent.com/HCY-11/tree-identification/main/manuscript/figs/ablation.png" alt="Ablation study testing trimap labels"></a>
-          <figcaption><span>Ablation</span>Effect of changing foreground, background, and unknown trimap regions.</figcaption>
+          <figcaption><span>Ablation</span>Columns increase the probability of converting selected trimap pixels to unknown from 0 to 1 in steps of 0.2. Rows 1, 3, and 5 show trimaps with foreground, background, and both converted; rows 2, 4, and 6 show the corresponding ViTMatte outputs.</figcaption>
         </figure>
       </div>
     </section>
@@ -68,57 +105,57 @@
           <p class="eyebrow">Additional scenes and comparisons</p>
           <h2 id="supplement-title">Supplementary figures<span class="accent">.</span></h2>
         </div>
-        <span class="section-index">02 / SUPPLEMENT</span>
+        <span class="section-index">03 / SUPPLEMENT</span>
       </div>
       <p class="figure-note">All manuscript figures are included below and in the repository’s README. Select an image to open its full-size source.</p>
       <div class="figure-grid">
         <figure class="figure-card">
           <a href="https://raw.githubusercontent.com/HCY-11/tree-identification/main/manuscript/figs/tree0/panel_0.jpg" target="_blank" rel="noreferrer"><img src="https://raw.githubusercontent.com/HCY-11/tree-identification/main/manuscript/figs/tree0/panel_0.jpg" alt="Supplementary segmentation results for tree scene 0"></a>
-          <figcaption><span>Tree scene 0</span>Additional tree segmentation results.</figcaption>
+          <figcaption><span>Tree scene 0</span>Columns, left to right: original image; our generated trimap; our result; SAM result; MAM text-prompt result; MAM point-prompt result; MVANet result.</figcaption>
         </figure>
         <figure class="figure-card">
           <a href="https://raw.githubusercontent.com/HCY-11/tree-identification/main/manuscript/figs/tree6/panel_0.jpg" target="_blank" rel="noreferrer"><img src="https://raw.githubusercontent.com/HCY-11/tree-identification/main/manuscript/figs/tree6/panel_0.jpg" alt="Supplementary segmentation results for tree scene 6"></a>
-          <figcaption><span>Tree scene 6</span>Additional tree segmentation results.</figcaption>
+          <figcaption><span>Tree scene 6</span>Columns, left to right: original image; our generated trimap; our result; SAM result; MAM text-prompt result; MAM point-prompt result; MVANet result.</figcaption>
         </figure>
         <figure class="figure-card">
           <a href="https://raw.githubusercontent.com/HCY-11/tree-identification/main/manuscript/figs/tree17/panel_0.jpg" target="_blank" rel="noreferrer"><img src="https://raw.githubusercontent.com/HCY-11/tree-identification/main/manuscript/figs/tree17/panel_0.jpg" alt="Supplementary segmentation results for tree scene 17"></a>
-          <figcaption><span>Tree scene 17</span>Additional tree segmentation results.</figcaption>
+          <figcaption><span>Tree scene 17</span>Columns, left to right: original image; our generated trimap; our result; SAM result; MAM text-prompt result; MAM point-prompt result; MVANet result.</figcaption>
         </figure>
         <figure class="figure-card">
           <a href="https://raw.githubusercontent.com/HCY-11/tree-identification/main/manuscript/figs/tree18/panel_0.jpg" target="_blank" rel="noreferrer"><img src="https://raw.githubusercontent.com/HCY-11/tree-identification/main/manuscript/figs/tree18/panel_0.jpg" alt="Supplementary segmentation results for tree scene 18"></a>
-          <figcaption><span>Tree scene 18</span>Additional tree segmentation results.</figcaption>
+          <figcaption><span>Tree scene 18</span>Columns, left to right: original image; our generated trimap; our result; SAM result; MAM text-prompt result; MAM point-prompt result; MVANet result.</figcaption>
         </figure>
         <figure class="figure-card">
           <a href="https://raw.githubusercontent.com/HCY-11/tree-identification/main/manuscript/figs/tree47/panel_0.jpg" target="_blank" rel="noreferrer"><img src="https://raw.githubusercontent.com/HCY-11/tree-identification/main/manuscript/figs/tree47/panel_0.jpg" alt="Supplementary segmentation results for tree scene 47"></a>
-          <figcaption><span>Tree scene 47</span>Additional tree segmentation results.</figcaption>
+          <figcaption><span>Tree scene 47</span>Columns, left to right: original image; our generated trimap; our result; SAM result; MAM text-prompt result; MAM point-prompt result; MVANet result.</figcaption>
         </figure>
         <figure class="figure-card">
           <a href="https://raw.githubusercontent.com/HCY-11/tree-identification/main/manuscript/figs/tree_basket/panel_0.jpg" target="_blank" rel="noreferrer"><img src="https://raw.githubusercontent.com/HCY-11/tree-identification/main/manuscript/figs/tree_basket/panel_0.jpg" alt="Supplementary segmentation results for a basket"></a>
-          <figcaption><span>Basket</span>Supplementary results for an object from MVImgNet.</figcaption>
+          <figcaption><span>Basket</span>Columns, left to right: original image; our generated trimap; our result; SAM result; MAM text-prompt result; MAM point-prompt result; MVANet result.</figcaption>
         </figure>
         <figure class="figure-card">
           <a href="https://raw.githubusercontent.com/HCY-11/tree-identification/main/manuscript/figs/tree_guitar/panel_0.jpg" target="_blank" rel="noreferrer"><img src="https://raw.githubusercontent.com/HCY-11/tree-identification/main/manuscript/figs/tree_guitar/panel_0.jpg" alt="Supplementary segmentation results for a guitar"></a>
-          <figcaption><span>Guitar</span>Supplementary results for an object from MVImgNet.</figcaption>
+          <figcaption><span>Guitar</span>Columns, left to right: original image; our generated trimap; our result; SAM result; MAM text-prompt result; MAM point-prompt result; MVANet result.</figcaption>
         </figure>
         <figure class="figure-card">
           <a href="https://raw.githubusercontent.com/HCY-11/tree-identification/main/manuscript/figs/tree_piano/panel_0.jpg" target="_blank" rel="noreferrer"><img src="https://raw.githubusercontent.com/HCY-11/tree-identification/main/manuscript/figs/tree_piano/panel_0.jpg" alt="Supplementary segmentation results for a piano"></a>
-          <figcaption><span>Piano</span>Supplementary results for an object from MVImgNet.</figcaption>
+          <figcaption><span>Piano</span>Columns, left to right: original image; our generated trimap; our result; SAM result; MAM text-prompt result; MAM point-prompt result; MVANet result.</figcaption>
         </figure>
         <figure class="figure-card">
           <a href="https://raw.githubusercontent.com/HCY-11/tree-identification/main/manuscript/figs/tree_pillow/panel_0.jpg" target="_blank" rel="noreferrer"><img src="https://raw.githubusercontent.com/HCY-11/tree-identification/main/manuscript/figs/tree_pillow/panel_0.jpg" alt="Supplementary segmentation results for a pillow"></a>
-          <figcaption><span>Pillow</span>Supplementary results for an object from MVImgNet.</figcaption>
+          <figcaption><span>Pillow</span>Columns, left to right: original image; our generated trimap; our result; SAM result; MAM text-prompt result; MAM point-prompt result; MVANet result.</figcaption>
         </figure>
         <figure class="figure-card">
           <a href="https://raw.githubusercontent.com/HCY-11/tree-identification/main/manuscript/figs/tree_remote/panel_0.jpg" target="_blank" rel="noreferrer"><img src="https://raw.githubusercontent.com/HCY-11/tree-identification/main/manuscript/figs/tree_remote/panel_0.jpg" alt="Supplementary segmentation results for a remote"></a>
-          <figcaption><span>Remote</span>Supplementary results for an object from MVImgNet.</figcaption>
+          <figcaption><span>Remote</span>Columns, left to right: original image; our generated trimap; our result; SAM result; MAM text-prompt result; MAM point-prompt result; MVANet result.</figcaption>
         </figure>
         <figure class="figure-card">
           <a href="https://raw.githubusercontent.com/HCY-11/tree-identification/main/manuscript/figs/tree0/panel_manual_compare_0.jpg" target="_blank" rel="noreferrer"><img src="https://raw.githubusercontent.com/HCY-11/tree-identification/main/manuscript/figs/tree0/panel_manual_compare_0.jpg" alt="Manual versus semi-automated trimap comparison"></a>
-          <figcaption><span>Trimap comparison</span>Manual and semi-automated trimaps side by side.</figcaption>
+          <figcaption><span>Trimap comparison</span>Columns, left to right: original image; our generated trimap; our matte; manual trimap; ViTMatte result from the manual trimap.</figcaption>
         </figure>
         <figure class="figure-card">
           <a href="https://raw.githubusercontent.com/HCY-11/tree-identification/main/manuscript/figs/tree0/panel_ablation_mask.jpg" target="_blank" rel="noreferrer"><img src="https://raw.githubusercontent.com/HCY-11/tree-identification/main/manuscript/figs/tree0/panel_ablation_mask.jpg" alt="Complete set of masks from the ablation study"></a>
-          <figcaption><span>Ablation masks</span>Full set of masks used to produce the ablation figure.</figcaption>
+          <figcaption><span>Ablation masks</span>Columns increase the probability of converting selected foreground, background, or both to unknown from 0 to 1 in steps of 0.1. Rows show the resulting trimaps and ViTMatte outputs, as in the main ablation figure.</figcaption>
         </figure>
       </div>
     </section>
@@ -129,5 +166,8 @@
     <p>Designed and built by Henry Ye.</p>
     <a class="footer-link" href="https://github.com/HCY-11/tree-identification" target="_blank" rel="noreferrer">Repository <span aria-hidden="true">↗</span></a>
   </footer>
+  <script>
+    window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] } };
+  </script>
 </body>
 </html>

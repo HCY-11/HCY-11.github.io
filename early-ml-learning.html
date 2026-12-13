@@ -24,7 +24,7 @@
     <section class="project-hero" aria-labelledby="project-title">
       <p class="eyebrow"><span class="status-dot" aria-hidden="true"></span> Machine learning · Early experiments</p>
       <h1 id="project-title">Early ML <span>Learning.</span></h1>
-      <p class="project-lede">A collection of learning-by-doing projects: core algorithms implemented from scratch, alongside research notebooks that reproduce ideas in machine learning and computer vision.</p>
+      <p class="project-lede">A collection of machine-learning algorithms implemented from scratch, alongside notebooks in neural style transfer and optical flow.</p>
       <div class="repo-links">
         <a href="https://github.com/HCY-11/ml" target="_blank" rel="noreferrer">ml_from_scratch repository <span aria-hidden="true">↗</span></a>
         <a href="https://github.com/HCY-11/mlnotebooks" target="_blank" rel="noreferrer">ml_notebooks repository <span aria-hidden="true">↗</span></a>
@@ -56,13 +56,14 @@
         </div>
         <span class="section-index">02 / NOTEBOOKS</span>
       </div>
-      <p class="method-copy">The neural style-transfer notebook optimizes an image to retain content features from one image while matching feature correlations from another. The feature Gram matrix \(G^\ell = F^\ell(F^\ell)^\mathsf{T}/(C_\ell H_\ell W_\ell)\) summarizes style activations at layer \(\ell\). Its objective combines content, style, and total-variation losses:
+      <p class="method-copy">The neural style-transfer notebook replicates the approach from Gatys, Ecker, and Bethge’s original paper. It optimizes an image to retain content features from one image while matching feature correlations from another. The feature Gram matrix \(G^\ell = F^\ell(F^\ell)^\mathsf{T}/(C_\ell H_\ell W_\ell)\) summarizes style activations at layer \(\ell\). Its objective combines content, style, and total-variation losses:
       \[
       \mathcal{L}(Y)=\alpha\lVert F_c(Y)-F_c(X)\rVert_2^2
       +\beta\sum_{\ell}\lVert G^\ell(Y)-G^\ell(S)\rVert_2^2
       +\gamma\,\mathcal{L}_{\mathrm{TV}}(Y).
       \]
       </p>
+      <p class="figure-note">A. Gatys, A. Ecker, and M. Bethge, “Image Style Transfer Using Convolutional Neural Networks,” <em>IEEE Conference on Computer Vision and Pattern Recognition (CVPR)</em>, 2016. <a class="text-link" href="https://www.cv-foundation.org/openaccess/content_cvpr_2016/papers/Gatys_Image_Style_Transfer_CVPR_2016_paper.pdf" target="_blank" rel="noreferrer">Read the paper <span aria-hidden="true">↗</span></a></p>
       <div class="figure-grid ml-gallery">
         <figure class="figure-card">
           <a href="assets/early-ml-learning/content-image.png" target="_blank" rel="noreferrer"><img src="assets/early-ml-learning/content-image.png" alt="Waterfall content image used in the neural style-transfer notebook"></a>

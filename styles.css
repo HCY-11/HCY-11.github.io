@@ -50,8 +50,11 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 5px; }
 }
 .eyebrow { display: flex; align-items: center; gap: 10px; margin: 0; color: var(--muted); font-size: 10px; }
 .status-dot { display: none; }
-.hero .eyebrow { margin-bottom: 16px; }
+.hero .eyebrow { margin-bottom: 12px; }
 .intro { max-width: 620px; margin: 0 0 22px; color: var(--text); font-size: clamp(18px, 2.2vw, 25px); line-height: 1.5; letter-spacing: -.025em; }
+.profile-intro { display: flex; align-items: center; gap: 26px; }
+.profile-photo { display: block; width: 104px; height: 104px; flex: 0 0 auto; border-radius: 50%; object-fit: cover; object-position: center 38%; }
+.hero-links { display: flex; flex-wrap: wrap; gap: 22px; }
 .text-link, .card-link, .footer-link { display: inline-flex; gap: 12px; align-items: center; font-size: 12px; font-weight: 700; transition: color .2s ease; }
 
 .section-wrap { width: min(1000px, calc(100% - 64px)); margin: 0 auto; padding: 78px 0; }
@@ -125,7 +128,10 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 5px; }
   .project-hero { width: min(100% - 40px, 520px); padding: 76px 0 58px; }
   .site-header { height: 72px; }
   .site-header nav { gap: 18px; font-size: 10px; }
-  .hero { padding: 60px 0 52px; }
+  .hero { padding: 52px 0 44px; }
+  .profile-intro { align-items: flex-start; gap: 18px; }
+  .profile-photo { width: 76px; height: 76px; }
+  .intro { font-size: 18px; }
   .section-wrap { padding: 76px 0; }
   .section-heading { align-items: flex-start; flex-direction: column; margin-bottom: 28px; }
   .section-index { padding: 0; }

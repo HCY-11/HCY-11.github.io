@@ -31,8 +31,9 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 5px; }
   margin: 0 auto;
 }
 .site-header { height: 76px; border-bottom: 1px solid var(--line); }
-.wordmark { font-size: 20px; font-weight: 800; letter-spacing: -1.5px; }
-.wordmark span, .accent { color: var(--accent); }
+.wordmark { display: inline-flex; width: 26px; height: 26px; align-items: center; justify-content: center; color: var(--accent); }
+.wordmark svg { display: block; width: 24px; height: 24px; fill: currentColor; }
+.accent { color: var(--accent); }
 .site-header nav { display: flex; align-items: center; gap: 30px; color: var(--muted); font-size: 12px; }
 .site-header nav a:hover, .footer-link:hover, .text-link:hover, .card-link:hover { color: var(--accent); }
 .nav-link { color: var(--text); }
@@ -119,7 +120,6 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 5px; }
 .career-detail li { margin: 5px 0; }
 .career-detail .text-link { margin-top: 12px; }
 .site-footer { min-height: 86px; border-top: 1px solid var(--line); color: var(--muted); }
-.site-footer p { font-size: 10px; }
 .footer-link { color: var(--text); font-size: 10px; }
 .footer-links { display: flex; gap: 18px; }
 

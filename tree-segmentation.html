@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Fine-structure segmentation research using semi-automated trimaps, with manuscript figures and source.">
+  <meta name="theme-color" content="#101510">
+  <title>Tree Segmentation — Henry Ye</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="wordmark" href="index.html" aria-label="Henry Ye home">HY<span>.</span></a>
+    <nav aria-label="Main navigation">
+      <a href="index.html#work">Selected work</a>
+      <a href="index.html#about">About</a>
+      <a class="nav-link" href="https://github.com/HCY-11/tree-identification" target="_blank" rel="noreferrer">Repository <span aria-hidden="true">↗</span></a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="project-hero" aria-labelledby="project-title">
+      <p class="eyebrow"><span class="status-dot" aria-hidden="true"></span> Computer vision · Research</p>
+      <h1 id="project-title">Fine-structure segmentation with <span>semi-automated trimaps.</span></h1>
+      <p class="project-lede">This work explores how coarse trimaps can help foundation models recover fine structures such as tree branches. A multi-view scene reconstruction is labeled once in 3D, then projected into each image to generate trimaps. The repository also contains an interactive Gaussian-mixture-based tree segmentation prototype.</p>
+      <div class="project-actions">
+        <a class="text-link" href="https://github.com/HCY-11/tree-identification" target="_blank" rel="noreferrer">Browse the code and figures <span aria-hidden="true">↗</span></a>
+        <a class="text-link" href="https://github.com/HCY-11/tree-identification/blob/main/manuscript/neurips_2024.pdf" target="_blank" rel="noreferrer">Read the manuscript PDF <span aria-hidden="true">↗</span></a>
+        <a class="text-link" href="index.html#work">Back to selected work <span aria-hidden="true">↑</span></a>
+      </div>
+    </section>
+
+    <section class="section-wrap" aria-labelledby="main-figures-title">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">From the accompanying manuscript</p>
+          <h2 id="main-figures-title">Main figures<span class="accent">.</span></h2>
+        </div>
+        <span class="section-index">01 / RESULTS</span>
+      </div>
+      <div class="figure-grid">
+        <figure class="figure-card">
+          <a href="https://raw.githubusercontent.com/HCY-11/tree-identification/main/manuscript/figs/motivation.png" target="_blank" rel="noreferrer"><img src="https://raw.githubusercontent.com/HCY-11/tree-identification/main/manuscript/figs/motivation.png" alt="Examples of foundation-model segmentation on fine structures"></a>
+          <figcaption><span>Motivation</span>Foundation-model examples illustrating the difficulty of segmenting fine structures.</figcaption>
+        </figure>
+        <figure class="figure-card">
+          <a href="https://raw.githubusercontent.com/HCY-11/tree-identification/main/manuscript/figs/motivation_2.png" target="_blank" rel="noreferrer"><img src="https://raw.githubusercontent.com/HCY-11/tree-identification/main/manuscript/figs/motivation_2.png" alt="Trimap-guided mattes on a tree scene"></a>
+          <figcaption><span>Trimap-guided results</span>Fine-structure mattes guided by a coarse trimap.</figcaption>
+        </figure>
+        <figure class="figure-card">
+          <a href="https://raw.githubusercontent.com/HCY-11/tree-identification/main/manuscript/figs/manual_trimaps.png" target="_blank" rel="noreferrer"><img src="https://raw.githubusercontent.com/HCY-11/tree-identification/main/manuscript/figs/manual_trimaps.png" alt="Tree segmentation results using manually created trimaps"></a>
+          <figcaption><span>Manual trimaps</span>Results using manually created trimaps.</figcaption>
+        </figure>
+        <figure class="figure-card">
+          <a href="https://raw.githubusercontent.com/HCY-11/tree-identification/main/manuscript/figs/results_all.png" target="_blank" rel="noreferrer"><img src="https://raw.githubusercontent.com/HCY-11/tree-identification/main/manuscript/figs/results_all.png" alt="Evaluation results across ten scenes"></a>
+          <figcaption><span>Evaluation</span>Results across all ten evaluation scenes.</figcaption>
+        </figure>
+        <figure class="figure-card">
+          <a href="https://raw.githubusercontent.com/HCY-11/tree-identification/main/manuscript/figs/ablation.png" target="_blank" rel="noreferrer"><img src="https://raw.githubusercontent.com/HCY-11/tree-identification/main/manuscript/figs/ablation.png" alt="Ablation study testing trimap labels"></a>
+          <figcaption><span>Ablation</span>Effect of changing foreground, background, and unknown trimap regions.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section-wrap" aria-labelledby="supplement-title">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Additional scenes and comparisons</p>
+          <h2 id="supplement-title">Supplementary figures<span class="accent">.</span></h2>
+        </div>
+        <span class="section-index">02 / SUPPLEMENT</span>
+      </div>
+      <p class="figure-note">All manuscript figures are included below and in the repository’s README. Select an image to open its full-size source.</p>
+      <div class="figure-grid">
+        <figure class="figure-card">
+          <a href="https://raw.githubusercontent.com/HCY-11/tree-identification/main/manuscript/figs/tree0/panel_0.jpg" target="_blank" rel="noreferrer"><img src="https://raw.githubusercontent.com/HCY-11/tree-identification/main/manuscript/figs/tree0/panel_0.jpg" alt="Supplementary segmentation results for tree scene 0"></a>
+          <figcaption><span>Tree scene 0</span>Additional tree segmentation results.</figcaption>
+        </figure>
+        <figure class="figure-card">
+          <a href="https://raw.githubusercontent.com/HCY-11/tree-identification/main/manuscript/figs/tree6/panel_0.jpg" target="_blank" rel="noreferrer"><img src="https://raw.githubusercontent.com/HCY-11/tree-identification/main/manuscript/figs/tree6/panel_0.jpg" alt="Supplementary segmentation results for tree scene 6"></a>
+          <figcaption><span>Tree scene 6</span>Additional tree segmentation results.</figcaption>
+        </figure>
+        <figure class="figure-card">
+          <a href="https://raw.githubusercontent.com/HCY-11/tree-identification/main/manuscript/figs/tree17/panel_0.jpg" target="_blank" rel="noreferrer"><img src="https://raw.githubusercontent.com/HCY-11/tree-identification/main/manuscript/figs/tree17/panel_0.jpg" alt="Supplementary segmentation results for tree scene 17"></a>
+          <figcaption><span>Tree scene 17</span>Additional tree segmentation results.</figcaption>
+        </figure>
+        <figure class="figure-card">
+          <a href="https://raw.githubusercontent.com/HCY-11/tree-identification/main/manuscript/figs/tree18/panel_0.jpg" target="_blank" rel="noreferrer"><img src="https://raw.githubusercontent.com/HCY-11/tree-identification/main/manuscript/figs/tree18/panel_0.jpg" alt="Supplementary segmentation results for tree scene 18"></a>
+          <figcaption><span>Tree scene 18</span>Additional tree segmentation results.</figcaption>
+        </figure>
+        <figure class="figure-card">
+          <a href="https://raw.githubusercontent.com/HCY-11/tree-identification/main/manuscript/figs/tree47/panel_0.jpg" target="_blank" rel="noreferrer"><img src="https://raw.githubusercontent.com/HCY-11/tree-identification/main/manuscript/figs/tree47/panel_0.jpg" alt="Supplementary segmentation results for tree scene 47"></a>
+          <figcaption><span>Tree scene 47</span>Additional tree segmentation results.</figcaption>
+        </figure>
+        <figure class="figure-card">
+          <a href="https://raw.githubusercontent.com/HCY-11/tree-identification/main/manuscript/figs/tree_basket/panel_0.jpg" target="_blank" rel="noreferrer"><img src="https://raw.githubusercontent.com/HCY-11/tree-identification/main/manuscript/figs/tree_basket/panel_0.jpg" alt="Supplementary segmentation results for a basket"></a>
+          <figcaption><span>Basket</span>Supplementary results for an object from MVImgNet.</figcaption>
+        </figure>
+        <figure class="figure-card">
+          <a href="https://raw.githubusercontent.com/HCY-11/tree-identification/main/manuscript/figs/tree_guitar/panel_0.jpg" target="_blank" rel="noreferrer"><img src="https://raw.githubusercontent.com/HCY-11/tree-identification/main/manuscript/figs/tree_guitar/panel_0.jpg" alt="Supplementary segmentation results for a guitar"></a>
+          <figcaption><span>Guitar</span>Supplementary results for an object from MVImgNet.</figcaption>
+        </figure>
+        <figure class="figure-card">
+          <a href="https://raw.githubusercontent.com/HCY-11/tree-identification/main/manuscript/figs/tree_piano/panel_0.jpg" target="_blank" rel="noreferrer"><img src="https://raw.githubusercontent.com/HCY-11/tree-identification/main/manuscript/figs/tree_piano/panel_0.jpg" alt="Supplementary segmentation results for a piano"></a>
+          <figcaption><span>Piano</span>Supplementary results for an object from MVImgNet.</figcaption>
+        </figure>
+        <figure class="figure-card">
+          <a href="https://raw.githubusercontent.com/HCY-11/tree-identification/main/manuscript/figs/tree_pillow/panel_0.jpg" target="_blank" rel="noreferrer"><img src="https://raw.githubusercontent.com/HCY-11/tree-identification/main/manuscript/figs/tree_pillow/panel_0.jpg" alt="Supplementary segmentation results for a pillow"></a>
+          <figcaption><span>Pillow</span>Supplementary results for an object from MVImgNet.</figcaption>
+        </figure>
+        <figure class="figure-card">
+          <a href="https://raw.githubusercontent.com/HCY-11/tree-identification/main/manuscript/figs/tree_remote/panel_0.jpg" target="_blank" rel="noreferrer"><img src="https://raw.githubusercontent.com/HCY-11/tree-identification/main/manuscript/figs/tree_remote/panel_0.jpg" alt="Supplementary segmentation results for a remote"></a>
+          <figcaption><span>Remote</span>Supplementary results for an object from MVImgNet.</figcaption>
+        </figure>
+        <figure class="figure-card">
+          <a href="https://raw.githubusercontent.com/HCY-11/tree-identification/main/manuscript/figs/tree0/panel_manual_compare_0.jpg" target="_blank" rel="noreferrer"><img src="https://raw.githubusercontent.com/HCY-11/tree-identification/main/manuscript/figs/tree0/panel_manual_compare_0.jpg" alt="Manual versus semi-automated trimap comparison"></a>
+          <figcaption><span>Trimap comparison</span>Manual and semi-automated trimaps side by side.</figcaption>
+        </figure>
+        <figure class="figure-card">
+          <a href="https://raw.githubusercontent.com/HCY-11/tree-identification/main/manuscript/figs/tree0/panel_ablation_mask.jpg" target="_blank" rel="noreferrer"><img src="https://raw.githubusercontent.com/HCY-11/tree-identification/main/manuscript/figs/tree0/panel_ablation_mask.jpg" alt="Complete set of masks from the ablation study"></a>
+          <figcaption><span>Ablation masks</span>Full set of masks used to produce the ablation figure.</figcaption>
+        </figure>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <a class="wordmark" href="index.html" aria-label="Back to home">HY<span>.</span></a>
+    <p>Designed and built by Henry Ye.</p>
+    <a class="footer-link" href="https://github.com/HCY-11/tree-identification" target="_blank" rel="noreferrer">Repository <span aria-hidden="true">↗</span></a>
+  </footer>
+</body>
+</html>
